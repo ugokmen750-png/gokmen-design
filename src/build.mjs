@@ -7,7 +7,7 @@ import { architects } from './mimarlar.mjs';
 
 const OUT = fileURLToPath(new URL('../public/', import.meta.url));
 const IMG = join(OUT, 'assets/img');
-const V = '20'; // önbellek kırıcı (css/js değişince artır)
+const V = '21'; // önbellek kırıcı (css/js değişince artır)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- Logo: gokmen-design-logo SVG'sinden okunur, renkler CSS'e bırakılır ----------
