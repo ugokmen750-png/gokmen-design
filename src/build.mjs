@@ -7,7 +7,7 @@ import { architects } from './mimarlar.mjs';
 
 const OUT = fileURLToPath(new URL('../public/', import.meta.url));
 const IMG = join(OUT, 'assets/img');
-const V = '17'; // önbellek kırıcı (css/js değişince artır)
+const V = '20'; // önbellek kırıcı (css/js değişince artır)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- Logo: gokmen-design-logo SVG'sinden okunur, renkler CSS'e bırakılır ----------
@@ -93,7 +93,7 @@ ${path ? `<link rel="canonical" href="${site.url}${path}">\n<meta property="og:u
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Jost:wght@300;400;500;600&display=swap">
 <script src="/assets/js/boot.js?v=${V}"></script>
 <link rel="stylesheet" href="/assets/css/site.css?v=${V}">
 </head>`;

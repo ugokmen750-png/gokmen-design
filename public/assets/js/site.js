@@ -9,17 +9,16 @@
   // ---------- Üst menü: aşağı kaydırınca gizlenir, yukarı kaydırınca geri gelir ----------
   const header = document.querySelector('[data-header]');
   const totop = document.querySelector('.totop');
-  let raf = 0, lastY = window.scrollY;
+  let raf = 0;
   const onScroll = () => {
     raf = 0;
-    const y = Math.max(0, window.scrollY), dy = y - lastY;
+    const y = Math.max(0, window.scrollY);
     header?.classList.toggle('is-scrolled', y > 40);
-    if (header && Math.abs(dy) > 6) {
+    // 13. tur: sayfanın başından uzaklaşınca menü kaybolur; yalnız en üste dönünce (veya klavye odağıyla) geri gelir
+    if (header) {
       const keep = root.classList.contains('menu-open') || header.contains(document.activeElement);
-      header.classList.toggle('is-hidden', dy > 0 && y > 140 && !keep);
-      lastY = y;
+      header.classList.toggle('is-hidden', y > 140 && !keep);
     }
-    if (y < 140) header?.classList.remove('is-hidden');
     totop?.classList.toggle('is-visible', y > 600);
   };
   header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));

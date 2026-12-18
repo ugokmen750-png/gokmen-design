@@ -1,7 +1,7 @@
 /* Gökmen Design — site stili (7. tur, 2026-12-18): tek dosya, katmansız yeniden yazım.
    Palet: krem · kum · karamel · kahve · bordo — hepsi aynı sıcak aileden; koyu bölümler (süreç bordo,
    kafe kahve, alt bilgi espresso) aynı ışık diliyle ve aynı açık metin tonlarıyla kurulur.
-   Yazı: Cormorant Garamond (başlık) + Jost (metin). Fotoğraflara renk filtresi yok.
+   Yazı: Goldman (başlık, 14. tur; önce Cormorant Garamond) + Jost (metin). Fotoğraflara renk filtresi yok.
    Hareket: yalnız transform / opacity / clip-path; "hareketi azalt" tamamen saygı görür. */
 
 /* ---------- Değişkenler ---------- */
@@ -34,7 +34,7 @@
   --on-dark-3: rgba(246, 238, 228, .68);
   --line: rgba(31, 44, 66, .12);
   --line-dark: rgba(246, 238, 228, .16);
-  --blue: #2a5bff; /* yalnız logodaki imleç ve tutamaç */
+  --blue: #772c3c; /* logodaki imleç ve tutamaç = sitenin bordosu (13. tur) */
   /* biçim */
   --r: 24px;
   --r-lg: 32px;
@@ -47,7 +47,7 @@
   --out: cubic-bezier(.16, 1, .3, 1);
   --ent: .15s; /* giriş animasyonlarının başlangıcı: açılış/perde varsa ona göre gecikir */
   --font: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --serif: 'Goldman', 'Jost', system-ui, sans-serif; /* kullanıcının STAMP örneğine en yakın ücretsiz font */
   /* koyu bölümlerin ortak ışığı */
   --glow: radial-gradient(ellipse at 14% 0%, rgba(220, 184, 149, .2), transparent 58%);
   --g-bordo: var(--glow), radial-gradient(ellipse at 100% 100%, rgba(36, 52, 77, .45), transparent 62%), linear-gradient(155deg, #8a3647, var(--bordo) 46%, var(--bordo-3));
@@ -379,7 +379,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ftr__say em { color: var(--camel-l); }
 .ftr__top .btn { flex: none; }
 .ftr__in { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
-.ftr .brand { color: var(--on-dark); --blue: #7f9bff; }
+.ftr .brand { color: var(--on-dark); --blue: #c76b7e; } /* lacivert zeminde bordonun açık tonu: #772c3c orada görünmüyor */
 .ftr__brand .logo { height: 40px; margin-bottom: 20px; }
 .ftr__brand p { max-width: 34ch; font-size: 16px; color: var(--on-dark-2); }
 .ftr__h { margin-bottom: 14px; font-size: 12.5px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--camel-l); }
@@ -404,7 +404,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- Açılış ekranı + sayfa geçiş perdesi: harfler soldan kayarak gelir, imleç gelip "tıklar" ---------- */
 .splash, .pt { display: none; }
-.splash-on .splash, .pt-enter .pt, .pt-leave .pt { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, var(--navy-2), var(--navy) 55%, var(--navy-3) 120%); color: var(--on-dark); --blue: #7f9bff; }
+.splash-on .splash, .pt-enter .pt, .pt-leave .pt { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, var(--navy-2), var(--navy) 55%, var(--navy-3) 120%); color: var(--on-dark); --blue: #c76b7e; }
 .splash .logo, .pt .logo { width: min(66vw, 460px); height: auto; overflow: visible; }
 .splash-on .splash .lg-word path { animation: lt-in .9s var(--out) calc(.15s + var(--li) * 75ms) backwards; }
 .splash-on .splash .lg-design path { animation: lt-in-s .7s var(--out) calc(.7s + var(--li) * 55ms) backwards; }
@@ -789,3 +789,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .sk--street { width: 160vw; color: rgba(59, 67, 83, .38); }
 }
 @media print { .sk { display: none; } }
+
+/* =====================================================================
+   14. tur (2026-12-18): başlık fontu Goldman (STAMP benzeri: geniş, kare formlu)
+   ===================================================================== */
+h1, h2, h3 { font-weight: 400; letter-spacing: -.01em; line-height: 1.06; }
+.marq span { font-style: normal; }
+/* birkaç satırlık alıntı paragrafları: geniş başlık fontu yerine metin fontu */
+.method__txt .method__lead, .afeat__idea, .post__lesson p:last-child { font-family: var(--font); font-weight: 300; letter-spacing: 0; }
+.sk__svg text { font-family: var(--font); font-style: normal; }
+
+@media (max-width: 600px) { .prow__facts b { font-size: 21px; } .facts b { font-size: clamp(20px, 6vw, 27px); } }
