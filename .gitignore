@@ -1,0 +1,9 @@
+node_modules/
+.claude/
+CLAUDE.md
+AGENTS.md
+scratchpad/
+.backups/
+kaynak/
+.env
+*.log
