@@ -533,6 +533,6 @@ write('404.html', notFound());
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map((u) => `  <url><loc>${site.url}${u}</loc><lastmod>${today}</lastmod><priority>${u === '/' ? '1.0' : u.split('/').length > 3 ? '0.7' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
-// favicon: simge (ö + imleç + tutamaç), koyu ink
-writeFileSync(join(OUT, 'favicon.svg'), readFileSync(join(IMG, 'logo/gokmen-simge.svg'), 'utf8').replace('#141414', '#3a2a1f'));
+// favicon: simge (ö + imleç + tutamaç), koyu ink; imleç + tutamaç sitenin bordosu
+writeFileSync(join(OUT, 'favicon.svg'), readFileSync(join(IMG, 'logo/gokmen-simge.svg'), 'utf8').replace('#141414', '#3a2a1f').replaceAll('#2A5BFF', '#772C3C'));
 console.log(`ok: ${6 + 1 + architects.length} sayfa`);
