@@ -7,7 +7,7 @@ import { architects } from './mimarlar.mjs';
 
 const OUT = fileURLToPath(new URL('../public/', import.meta.url));
 const IMG = join(OUT, 'assets/img');
-const V = '21'; // önbellek kırıcı (css/js değişince artır)
+const V = '22'; // önbellek kırıcı (css/js değişince artır)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- Logo: gokmen-design-logo SVG'sinden okunur, renkler CSS'e bırakılır ----------
@@ -68,7 +68,8 @@ const NAV = [['/', 'Ana sayfa', 'home'], ['/projeler/', 'Projeler', 'projeler'],
 // Sayfa anahtarından adres: canonical + sitemap
 const pathOf = (key) => key === 'home' ? '/' : key === 'projeler' ? '/projeler/' : key === 'ustalar' ? '/italyan-ustalar/' : key === 'blog' ? '/blog/'
   : key.startsWith('p-') ? `/projeler/${key.slice(2)}/` : key.startsWith('b-') ? `/blog/${key.slice(2)}/` : null;
-const ogImg = (key) => `/assets/img/og/${key === 'p-doner-tabla-evi' ? 'doner-tabla-evi' : 'gokmen-design'}.jpg`;
+const OG_OWN = ['doner-tabla-evi', 'caydanlik-evi', 'serander-evi', 'sepet-evi'];
+const ogImg = (key) => `/assets/img/og/${key.startsWith('p-') && OG_OWN.includes(key.slice(2)) ? key.slice(2) : 'gokmen-design'}.jpg`;
 const PAGES = [];
 function head({ title, description, key = 'home' }) {
   const path = pathOf(key);
@@ -337,7 +338,7 @@ function blogPost(a, i) {
 
 // ---------- Sayfalar ----------
 function homePage() {
-  const list = filmList(projects);
+  const list = filmList(projects.filter((p) => film.videos[p.slug]));
   const body = `<section class="hero hero--film">
   <div class="hero__frame" data-film>
     ${filmVideo(list, 'Evlerin plandan bitmiş hale yapılış aşamaları')}
@@ -370,9 +371,9 @@ ${marquee()}
   ${sketch('house')}
   ${sketch('square', 'square sk--sq1')}
   <div class="wrap">
-    <header class="ttl ttl--split"><div><p class="eyebrow">Projeler</p><h2>Seçili projeler</h2></div><div><p>İki ev, bir kafe. Her biri ayrı insanlar için, onların meslekleri ve alışkanlıklarından yola çıkılarak tasarlandı.</p>${btn('/projeler/', 'Tüm projeler', 'btn--line')}</div></header>
+    <header class="ttl ttl--split"><div><p class="eyebrow">Projeler</p><h2>Seçili projeler</h2></div><div><p>Beş ev, bir kafe. Güneş Saati bir astronom ile bir saat ustası için; diğer dördü, ortak hobisi çay olan bir tercüman ile bir restoran sahibi için aynı arsada denenmiş dört ayrı fikir.</p>${btn('/projeler/', 'Tüm projeler', 'btn--line')}</div></header>
     <div class="pbento">
-      ${projects.map((p, i) => `<a class="pcard pcard--${i}" href="/projeler/${p.slug}/">${pimg(p, p.card, { alt: '', sizes: i ? '(max-width: 900px) 94vw, 42vw' : '(max-width: 900px) 94vw, 58vw' })}<div class="pcard__txt"><span class="pcard__no">${String(i + 1).padStart(2, '0')}</span><p class="pcard__tone">${p.tone}</p><h3>${p.name}</h3><p class="pcard__short">${p.short}</p><span class="pcard__go">Projeyi incele ${ic.arrow}</span></div></a>`).join('\n      ')}
+      ${projects.map((p, i) => `<a class="pcard pcard--${i}" href="/projeler/${p.slug}/">${pimg(p, p.card, { alt: '', sizes: i === 0 ? '(max-width: 900px) 94vw, 58vw' : i < 3 ? '(max-width: 900px) 94vw, 42vw' : '(max-width: 900px) 94vw, 34vw' })}<div class="pcard__txt"><span class="pcard__no">${String(i + 1).padStart(2, '0')}</span><p class="pcard__tone">${p.tone}</p><h3>${p.name}</h3><p class="pcard__short">${p.short}</p><span class="pcard__go">Projeyi incele ${ic.arrow}</span></div></a>`).join('\n      ')}
       <a class="pcard pcard--cafe" href="#kafe">${img('kafe', cafe.gallery[0][0], { alt: '', sizes: '(max-width: 900px) 94vw, 42vw' })}<div class="pcard__txt"><span class="pcard__no">${String(projects.length + 1).padStart(2, '0')}</span><p class="pcard__tone">Mekân tasarımı</p><h3>${cafe.name}</h3><p class="pcard__short">${cafe.short}</p><span class="pcard__go">Kafeye in ${ic.arrow}</span></div></a>
     </div>
   </div>
@@ -425,13 +426,13 @@ function slug(s) {
 }
 
 function projectsPage() {
-  const body = `${pband({ h1: 'Projeler', lead: 'Her proje bir çiftle, onların meslekleriyle ve günlerinin nasıl geçtiğiyle başladı. İki ev, iki farklı kavram: biri zamanı, öbürü paylaşmayı anlatıyor.', sk: 'house' })}
+  const body = `${pband({ h1: 'Projeler', lead: 'Her proje bir çiftle, onların meslekleriyle ve günlerinin nasıl geçtiğiyle başladı. Beş ev, beş ayrı kavram: biri zamanı anlatıyor; dördü aynı çiftin ortak tutkusundan, çaydan çıkıyor: bir sofra, bir çaydanlık, bir serander ve bir sepet.', sk: 'house' })}
 <section class="sec works works--page">
   <div class="wrap">${projects.map(projectRow).join('\n')}</div>
 </section>
 
 ${cafeSection()}`;
-  return layout({ key: 'projeler', title: 'Projeler — Gökmen Design', description: 'Güneş Saati Evi, Döner Tabla Evi ve kafe tasarımı: Gökmen Design projeleri.', body });
+  return layout({ key: 'projeler', title: 'Projeler — Gökmen Design', description: 'Güneş Saati, Döner Tabla, Çaydanlık, Serander ve Sepet evleri ile kafe tasarımı: Gökmen Design projeleri.', body });
 }
 
 function projectPage(p, i) {
@@ -442,7 +443,7 @@ function projectPage(p, i) {
     <h1>${p.name}</h1>
     <p class="pband__lead">${p.short}</p>
   </div>
-  <div class="wrap"><div class="cover cover--film" data-film>${filmVideo(filmList([p]), `${p.name}: plandan bitmiş eve yapılış aşamaları`)}${filmUi(filmList([p]), false)}</div></div>
+  <div class="wrap">${film.videos[p.slug] ? `<div class="cover cover--film" data-film>${filmVideo(filmList([p]), `${p.name}: plandan bitmiş eve yapılış aşamaları`)}${filmUi(filmList([p]), false)}</div>` : `<div class="cover">${pimg(p, p.cover, { alt: `${p.name}: dışarıdan görünüş`, sizes: '(max-width: 1240px) 94vw, 1200px', eager: true })}</div>`}</div>
 </section>
 
 <section class="sec idea">

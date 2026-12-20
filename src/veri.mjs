@@ -1,9 +1,9 @@
 // Gökmen Design — site içeriği (2026-12-18)
-// Projeler: kavram evi çalışmalarından iki ev. Yer adı, kişi adı, iletişim bilgisi yok.
+// Projeler: kavram evi çalışmalarından beş ev (2026-12-20: çay evleri eklendi; arıyla ilgili Petek Evi bilerek yok). Yer adı, kişi adı, iletişim bilgisi yok.
 
 export const site = {
   name: 'Gökmen Design',
-  description: 'Gökmen Design; her evi tek bir fikirden kuran iç mimarlık ve mekân tasarımı stüdyosu. Güneş Saati Evi ve Döner Tabla Evi projeleri.',
+  description: 'Gökmen Design; her evi tek bir fikirden kuran iç mimarlık ve mekân tasarımı stüdyosu. Güneş Saati, Döner Tabla, Çaydanlık, Serander ve Sepet evleri.',
   year: '2026',
   // Yayın adresi (GitHub Pages). Alan adı alınırsa yalnız burayı + iş akışındaki BASE_PATH'i değiştir: canonical, og:image, sitemap bunu kullanır
   url: process.env.SITE_URL || 'https://ugokmen750-png.github.io/gokmen-design',
@@ -71,6 +71,99 @@ export const projects = [
       ['dis', 'Dışarıdan: yerden yükseltilmiş döşeme ve geniş saçak'],
     ],
     plan: ['plan', 'Zemin kat planı: ortadaki sofra, halka koridor ve çevresindeki dilim odalar'],
+  },
+  {
+    slug: 'caydanlik-evi',
+    name: 'Çaydanlık Evi',
+    short: 'Ortak hobisi çay olan bir tercüman ile bir restoran sahibi için, büyük bir haznenin içine gömülü küçük bir demlik odası.',
+    lead: 'İki katlı çaydanlıkta altta büyük bir hazne kaynar, üstte küçük demlik demlenir; ikisini buhar bağlar. Bu çiftte restoran sahibi hazneye benziyor: ateş, kalabalık, misafir. Tercüman ise demliğe: az ama yoğun, sessiz, beklemeyi bilen. İkisini bağlayan şey de günün çay molası. Ev bu üç parçayı plana koyuyor.',
+    dir: 'caydanlik',
+    cover: 'dis-gb',
+    card: 'dis-gb',
+    tone: 'Bakır, terrakota, kestane, kil',
+    facts: [
+      ['146 m²', 'net iç mekân'],
+      ['3,3 : 1', 'büyük hacim ile demlik odasının oranı'],
+      ['16,8 m²', 'tepe ışıklı demlik odası'],
+      ['19 m²', 'vadiye uzanan teras'],
+    ],
+    thoughts: [
+      { h: 'Büyük hazne, küçük demlik', p: 'Çaydanlıkta hazne ile demlik arasında aşağı yukarı üçe bir oran var. Plan bu oranı taşıyor: salon, yemek, mutfak ve çay nişinden oluşan 56 m²lik büyük hacim sıcak, güneye açık ve kalabalık; ortasındaki 16,8 m²lik demlik odası küçük ve sessiz. Ev tek katlı olduğu için ikisi üst üste değil, iç içe duruyor.', img: 'salon', alt: 'Salon: büyük hacmin güneye açılan en geniş yeri' },
+      { h: 'Demlik odası', p: 'Tercüme ve kaligrafi bu odada yapılıyor. Büyük hacmin içine gömülü olduğu için yan penceresi yok; ışığını tepesindeki fenerden, kuzeyden alıyor. Duvarları 15 cm kil, döşemesi terrakota. Kalabalık evin tam ortasında, sesi dışarıda bırakan ayrı bir oda. Çalışma masası 72 cm.', img: 'demlik', alt: 'Demlik odası: tepe ışığı, kil duvarlar ve çalışma masası' },
+      { h: 'Buhar bağlar', p: 'Çaydanlıkta iki parçayı buhar bağlıyor; evde bu işi çay nişi görüyor. Niş demlik odasının hemen önünde, yemek masasının yanında. Tezgâhı 92 cm, iki kullanıcının da rahat çalıştığı ortak bir yükseklik. Evin en çok uğranan köşesi burası.', img: 'cay', alt: 'Çay nişi ve yemek masası' },
+      { h: 'Fener ve sarnıç', p: 'Dışarıdan ev tek bir kütle ve üstünde bir fener olarak okunuyor. Fener bakır kaplı; nemli iklimde zamanla yeşil bir patina tutacak. Çatıdan toplanan yağmur suyu doğu duvarındaki taş sarnıca iniyor ve bahçeyi suluyor: hazne gerçekten doluyor.', img: 'dis-kus', alt: 'Kuşbakışı: tek kütle, bakır fener ve teras' },
+      { h: 'Emzik vadiye döker', p: 'Çaydanlığın ağzı evde 19 m²lik bir terasa dönüştü. Yemek alanından güneye, yamaca doğru genişleyen yamuk bir teras: 5,6 metreden 8 metreye açılıyor. Akşam evin ışığı buradan vadiye dökülüyor.', img: 'dis-teras', alt: 'Alacakaranlıkta güney terası' },
+      { h: 'Ateş batıda', p: 'Restoran sahibinin mutfağı evin batısında; wok hattı batı duvarı boyunca uzanıyor. Kiler, vestiyer ve teknik oda kuzey bandında, mutfağın hemen arkasında. Yatak, giyinme, banyo ve misafir odası doğu kanadında, ateşten ve kalabalıktan uzakta.', img: 'mutfak', alt: 'Mutfak: wok hattı ve bakır davlumbaz' },
+    ],
+    gallery: [
+      ['dis-giris', 'Giriş: garajı saran bakır kulp ve örtülü yol'],
+      ['yatak', 'Yatak odası: doğu kanadında, ormana bakan pencere'],
+      ['banyo', 'Banyo: bakır küvet ve terrakota'],
+      ['misafir', 'Misafir odası: kestane ve keten'],
+    ],
+    plan: ['plan', 'Zemin kat planı: ortadaki demlik odası, çevresindeki büyük hacim ve güneye uzanan teras'],
+  },
+  {
+    slug: 'serander-evi',
+    name: 'Serander Evi',
+    short: 'Ortak hobisi çay olan bir tercüman ile bir restoran sahibi için, kazıklar üstünde yükselen bir saklama evi.',
+    lead: 'Serander, kazıklar üstünde duran ahşap bir ambar: mısır, fındık ve çay yerden kopuk, havadar bir gövdede saklanır ve kurur. Arsada zaten bir tane var. Bu çiftin ikisi de saklayan insanlar: tercüman sözlükleri, kitapları, kâğıdı ve analog filmi; restoran sahibi çayı, baharatı ve kurutulmuş malzemeyi. Hepsi nemden korunmalı. Ev de bir serander gibi yerden kaldırıldı.',
+    dir: 'serander',
+    cover: 'dis-gb',
+    card: 'dis-gb',
+    tone: 'Kestane, ladin çıta, keten, taş',
+    facts: [
+      ['137 m²', 'net iç mekân'],
+      ['1,50 m', 'yerden yükseltilmiş döşeme'],
+      ['4 × 5 m', 'kazık ızgarası'],
+      ['20 m²', 'kafesli hayat galerisi'],
+    ],
+    thoughts: [
+      { h: 'Yerden 1,50 metre yukarıda', p: 'Ev tek bir platform. Döşeme yerden 1,50 metre yukarıda ve 4 × 5 metrelik bir kazık ızgarasına oturuyor. Altından çay bahçesi ve yağmur suyu geçiyor, nem döşemeye değmiyor. Girişe garajın yanından dokuz basamakla çıkılıyor.', img: 'dis-gb', alt: 'Kazıklar üstündeki platform ve çay bahçesi' },
+      { h: 'Fare tablası', p: 'Eski seranderlerde direklerin başında kemirgenleri durduran yassı diskler olur. Bu evde aynı detay kazık başlarında çelik disk olarak korundu; diskler döşemenin altında kalıyor. Merdiven basamakları 17/29 cm: iki kullanıcı için de rahat bir adım.', img: 'dis-giris', alt: 'Giriş merdiveni ve kazıklar' },
+      { h: 'Kuzey saklar, güney yaşar', p: 'Plan iki sıradan oluşuyor. Kuzey sırada saklama ve sessizlik var: kiler, karanlık oda, tercüme odası, mutfak. Güney sırada salon, yemek, misafir ve yatak odası güneşe açılıyor. Aradan 1,20 metrelik bir hol geçiyor. Kiler rafları 40 ile 180 cm arasında; iki boyun da erişim bandı.', img: 'kiler', alt: 'Kiler: çay, baharat ve kurutulmuş malzeme rafları' },
+      { h: 'Karanlık oda ve arşiv', p: 'Analog film ve kâğıt arşivi için 6,7 m²lik bir karanlık oda var; tezgâhı 90 cm. Hemen yanında tercüme odası: kitaplar, sözlükler ve kuzeyden gelen yaygın ışık. Güneşten ve nemden korunması gereken her şey kuzey sırada.', img: 'karanlik', alt: 'Karanlık oda: kırmızı ışık ve arşiv çekmeceleri' },
+      { h: 'Çift cidar', p: 'Cephe iki katmanlı: dışta ladin çıtalardan bir kafes, içte cam. Kafes doğrudan güneşi kırıyor ve içeriye çizgili, yaygın bir ışık bırakıyor; kâğıda ve filme zarar vermeyen bir ışık. Geniş saçaklı kırma çatı yağmuru cepheden uzak tutuyor.', img: 'tercume', alt: 'Tercüme odası: kafesten süzülen ışık ve kitaplık' },
+      { h: 'Hayat', p: 'Salon ve yemek alanı sürgü kapılarla evin önündeki galeriye, "hayat"a açılıyor. Kafesle sarılı bu 20 m²lik alan evin terası: yağmurda da oturulabilen yarı açık bir oda. Arsadaki eski serander yerinde kalıyor ve bahçenin öbür ucunda küçük bir çay evine dönüşüyor.', img: 'salon', alt: 'Salon ve hayata açılan sürgü kapılar' },
+    ],
+    gallery: [
+      ['dis-aksam', 'Akşam: eski serander ve yeni ev aynı bahçede'],
+      ['yemek', 'Yemek ve mutfak: kestane kolonlar ve açık raflar'],
+      ['yatak', 'Yatak odası: kafesin ardından süzülen ışık'],
+      ['dis-kus', 'Kuşbakışı: çay bahçesinin ortasında kazıklı platform'],
+    ],
+    plan: ['plan', 'Platform katı planı: kuzeyde saklama odaları, güneyde yaşam odaları, önde kafesli hayat ve bahçedeki eski serander'],
+  },
+  {
+    slug: 'sepet-evi',
+    name: 'Sepet Evi',
+    short: 'Ortak hobisi çay olan bir tercüman ile bir restoran sahibi için, iki şeridin birbirine örüldüğü ve ortasında bir çay avlusu olan ev.',
+    lead: 'Ev iki örgü nesneden çıktı: çay toplayıcısının sepeti ve restoran mutfağının bambu buhar sepeti. Örgünün kuralı basit: iki şerit birbirinin bir üstünden, bir altından geçer; sepet tutar ama nefes alır. Tercümanın hayatı bir şerit, restoran sahibininki öbürü. Her biri kendi çizgisini koruyor, kesiştikleri yerde birbirini tutuyor. Ortada kalan boşluk sepetin içi: bir çay avlusu.',
+    dir: 'sepet',
+    cover: 'dis-aksam',
+    card: 'dis-aksam',
+    tone: 'Kestane, ladin, örgü kafes, taş',
+    facts: [
+      ['166 m²', 'net iç mekân, avlu dahil'],
+      ['15 m²', 'cam çatılı çay avlusu'],
+      ['2,40 m', 'çapında tepe penceresi'],
+      ['4 × 4 m', 'hücre ızgarası'],
+    ],
+    thoughts: [
+      { h: 'İki şerit', p: 'Ev 4 × 4 metrelik bir hücre ızgarasına kurulu. Kuzeyde ve batıda tercümanın şeridi: yatak, tercüme, kaligrafi. Güneyde ve doğuda restoran sahibinin şeridi: giriş, mutfak, yemek, misafir, kiler. Salon iki şeridin üst üste bindiği kuzeydoğu köşesinde.', img: 'dis-kus', alt: 'Kuşbakışı: iki şerit, cam çatılı avlu ve pergola' },
+      { h: 'Sepetin içi: çay avlusu', p: 'İki şeridin arasında kalan 15 m²lik avlu cam çatıyla örtülü; ortasında 2,40 metre çapında bir tepe penceresi var. Buhar sepetinin yuvarlağı hem bu pencerede hem altındaki çay masasında tekrar ediyor. Masa 72 cm: çay oturarak demleniyor.', img: 'avlu', alt: 'Çay avlusu: yuvarlak masa ve tepe penceresi' },
+      { h: 'Dolaşım da örülü', p: 'Evde iki geçit var. Batıdaki girişten yatak odasına gidiyor ve özel kalıyor; doğudaki yemekten salona ve misafir odasına gidiyor ve ortak. Avlu ikisinin düğümü: tercüme odası, kaligrafi odası ve mutfak avluya açılıyor. Duvarların iç yüzündeki renkli bant hangi şeridin içinde olduğunuzu gösteriyor.', img: 'ic-giris', alt: 'Giriş ve geçit: taş döşeme ve örgü kafes' },
+      { h: 'Buharın mutfağı', p: 'Mutfak ve yemek restoran sahibinin şeridinde; ikisi açık ve sürgülerle avluya bağlanıyor. Buharlı pişirme istasyonu 92 cm yüksekliğinde. Kiler mutfağın arkasında, teknik odaya kilerden giriliyor.', img: 'mutfak', alt: 'Mutfak ve yemek: açık tezgâh ve avluya bakan cam' },
+      { h: 'Kuzey ışığında yazı', p: 'Kaligrafi ve tercüme odaları tercümanın şeridinde; ormana ve kuzeyin yaygın ışığına bakıyorlar. Kaligrafi odası bir yüzüyle cam duvardan avluya açılıyor. Sessizlik şeridin kendisinde: ortak alanlar öbür şeritte kalıyor.', img: 'kaligrafi', alt: 'Kaligrafi odası: çalışma masası ve avluya açılan cam' },
+      { h: 'Örgü cephe', p: 'Güney camlarının önünde çapraz örgü bir kestane kafes var: güneşi kırıyor, sepet gibi nefes alıyor. Terasın üstündeki ahşap pergola sepetin sapı; iki şeridi avlunun üstünden bağlıyor. Malzeme de şeride göre değişiyor: tercümanın tarafı koyu kestane, restoran sahibininki açık ladin.', img: 'dis-giris', alt: 'Garaj önünden örgü kafesli cephe' },
+    ],
+    gallery: [
+      ['salon', 'Salon: iki şeridin buluştuğu köşe'],
+      ['tercume', 'Tercüme odası: kitaplık ve kuzey ışığı'],
+      ['yatak', 'Yatak odası: tercümanın şeridinin sonunda'],
+      ['misafir', 'Misafir odası: vadiye bakan pencere'],
+    ],
+    plan: ['plan', 'Zemin kat planı: kuzeybatıda ve güneydoğuda iki L şerit, ortada cam çatılı çay avlusu'],
   },
 ];
 

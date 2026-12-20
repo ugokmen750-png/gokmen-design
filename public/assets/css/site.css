@@ -802,3 +802,14 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.01em; line-height: 1.06; }
 .sk__svg text { font-family: var(--font); font-style: normal; }
 
 @media (max-width: 600px) { .prow__facts b { font-size: 21px; } .facts b { font-size: clamp(20px, 6vw, 27px); } }
+
+/* 16. tur — çay evleri: bento 5 ev + kafe (0 büyük, 1-2 sağ sütun, 3-4-kafe alt sıra) */
+.pcard--2 { grid-column: span 5; }
+.pcard--3, .pcard--4, .pcard--cafe { grid-column: span 4; }
+.pcard--3 h3, .pcard--4 h3, .pcard--cafe h3 { font-size: clamp(28px, 2.6vw, 42px); }
+@media (max-width: 900px) {
+  .pcard--2, .pcard--3, .pcard--4, .pcard--cafe { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 4.6; }
+}
+@media (max-width: 600px) {
+  .pcard--2, .pcard--3, .pcard--4, .pcard--cafe { aspect-ratio: 4 / 5; }
+}
